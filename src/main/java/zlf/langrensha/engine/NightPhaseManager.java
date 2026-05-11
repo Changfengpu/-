@@ -103,12 +103,18 @@ public class NightPhaseManager {
                     "守护技能（每晚守护一人免受狼人袭击）"
             );
             int choice = ConsoleUtil.readChoice("选择赋予的技能:", skillOptions);
-            skill = switch (choice) {
-                case 0 -> Skill.SEER_CHECK;
-                case 1 -> Skill.WITCH_POISON;
-                case 2 -> Skill.GUARD_PROTECT;
-                default -> Skill.GUARD_PROTECT;
-            };
+            switch (choice) {
+                case 0:
+                    skill = Skill.SEER_CHECK;
+                    break;
+                case 1:
+                    skill = Skill.WITCH_POISON;
+                    break;
+                case 2:
+                default:
+                    skill = Skill.GUARD_PROTECT;
+                    break;
+            }
         } else {
             AIDecisionMaker.MerchantDecision decision = aiDecisionMaker.decideMerchantSkill(merchant, state);
             target = decision.target();
@@ -390,14 +396,14 @@ public class NightPhaseManager {
                     witch, state, killedSeatForWitch, aiEffectiveAntidote, hasPoison);
 
             switch (decision.action()) {
-                case "save" -> {
+                case "save":
                     saveTarget = decision.target();
                     state.setWitchHasAntidote(false);
-                }
-                case "poison" -> {
+                    break;
+                case "poison":
                     poisonTarget = decision.target();
                     state.setWitchHasPoison(false);
-                }
+                    break;
             }
         }
 

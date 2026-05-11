@@ -347,19 +347,18 @@ public class AIDecisionMaker {
                 int target = json.has("target") ? json.get("target").asInt(-1) : -1;
 
                 switch (action) {
-                    case "save" -> {
+                    case "save":
                         if (hasAntidote && killedSeat > 0) {
                             return new WitchDecision("save", killedSeat);
                         }
-                    }
-                    case "poison" -> {
+                        break;
+                    case "poison":
                         if (hasPoison && isValidAliveTarget(target, state)) {
                             return new WitchDecision("poison", target);
                         }
-                    }
-                    case "skip" -> {
+                        break;
+                    case "skip":
                         return new WitchDecision("skip", -1);
-                    }
                 }
             }
         }
